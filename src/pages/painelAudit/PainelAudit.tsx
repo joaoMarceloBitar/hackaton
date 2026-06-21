@@ -154,6 +154,10 @@ export default function PainelAudit() {
     const aprovado = approvedProcesses.length;
     const reprovado = processes.filter(p => p.status === 'reprovado').length;
 
+    const economizado = processes
+        .filter(p => p.status === 'reprovado')
+        .reduce((acc, p) => acc + sumCosts(p.pdf_data.custos_detalhados), 0);
+
     const renderAuditModal = () => {
         if (!selectedProcess) return null;
         return (
@@ -464,6 +468,13 @@ export default function PainelAudit() {
                         </div>
                     </div>
                 </div>
+
+                <div className="bg-white rounded-xl border border-gray-100 p-5">
+                    <div className="text-xs text-gray-400 font-medium uppercase tracking-wide mb-1">Economia com reprovados</div>
+                    <div className="text-3xl font-bold text-navy">{formatCurrency(economizado)}</div>
+                    <div className="text-xs text-gray-400 mt-1">Total não faturado em procedimentos reprovados</div>
+                </div>
+
 
                 {renderAuditModal()}
             </main>
